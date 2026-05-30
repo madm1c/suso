@@ -100,10 +100,10 @@ int main(int argc, char *argv[])
 
 // STRESS TESTING. LOOPING THROUGH THE UNSOLVED LIST
  int stress;
- for (stress=0;stress<10;stress++) {
-  //IFP = fopen("sudoku17.txt","r");
-  //OFP = fopen("sol17.txt","w");
-  IFP = fopen("sol17.txt","r");
+ //for (stress=0;stress<10;stress++) {
+  IFP = fopen("sudoku17.txt","r");
+  OFP = fopen("sol17.txt","w");
+  //IFP = fopen("sol17.txt","r");
   while (fgets(puz,99,IFP) != NULL)
   {
     //after reading a line, remove the \n
@@ -126,9 +126,9 @@ int main(int argc, char *argv[])
   }
 
   fclose(IFP);
- }
+ //}
 // STRESS TESTING. LOOPING THROUGH THE UNSOLVED LIST
-  //fclose(OFP);
+  fclose(OFP);
   printf("No of puzzles : %i, solved %i, failed %i, %02.2f %% solved\n",p_count,(p_count-p_failed),p_failed,(p_count-p_failed)*100.0/p_count);
   /*	printf("Suso_count.total_doAND = \t\t%i\n",suso_count.total_doAND);
   	printf("Suso_count.missed_doAND = \t\t%i\n",suso_count.missed_doAND);
